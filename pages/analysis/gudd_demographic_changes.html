@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Juan F. Martinez">
+<meta name="author" content="Andrew Zimmer, Dana R. Thomson, Juan F. Martinez">
 
-<title>Demographic Changes in the GUDD dataset</title>
+<title>Exploring Demographic Changes by City Size in the GUDD dataset</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -86,9 +86,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-a1e9c2273900e232aeff3414b26cf720.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-77414a424da59d4d2d88bdf7cb935f08.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-a1e9c2273900e232aeff3414b26cf720.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-3e9172f91daac22afe64b918f3351095.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-384a4e7281f366ec79119000205abacd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-3e9172f91daac22afe64b918f3351095.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -140,11 +140,12 @@ gtag('config', 'G-45WWDMVLWW', { 'anonymize_ip': true});
 
 
 <link rel="stylesheet" href="../../custom.css">
-<meta property="og:title" content="Demographic Changes in the GUDD dataset">
+<meta property="og:title" content="Exploring Demographic Changes by City Size in the GUDD dataset">
 <meta property="og:description" content="Guides and resources for working with CIESIN-GRID3 geospatial data.">
-<meta property="og:image" content="https://guides.ciesin.app/pages/analysis/gudd_demographic_changes_files/figure-html/cell-5-output-1.png">
-<meta property="og:image:height" content="898">
-<meta property="og:image:width" content="1190">
+<meta property="og:image" content="https://guides.ciesin.app/images/gudd_images/ss_explorer.PNG">
+<meta property="og:image:alt" content="GUDD Explorer">
+<meta property="og:image:height" content="752">
+<meta property="og:image:width" content="1911">
 </head>
 
 <body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -387,7 +388,7 @@ gtag('config', 'G-45WWDMVLWW', { 'anonymize_ip': true});
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <a class="flex-grow-1 no-decor" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-          <h1 class="quarto-secondary-nav-title">Demographic Changes in the GUDD dataset</h1>
+          <h1 class="quarto-secondary-nav-title">Exploring Demographic Changes by City Size in the GUDD dataset</h1>
         </a>     
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -487,7 +488,7 @@ gtag('config', 'G-45WWDMVLWW', { 'anonymize_ip': true});
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../pages/analysis/gudd_demographic_changes.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Demographic Changes in the GUDD dataset</span></a>
+ <span class="menu-text">Exploring Demographic Changes by City Size in the GUDD dataset</span></a>
   </div>
 </li>
       </ul>
@@ -502,17 +503,30 @@ gtag('config', 'G-45WWDMVLWW', { 'anonymize_ip': true});
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#downloading-the-gudd-dataset" id="toc-downloading-the-gudd-dataset" class="nav-link active" data-scroll-target="#downloading-the-gudd-dataset">Downloading the GUDD Dataset</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a>
+  <ul>
+  <li><a href="#question-how-do-dependency-ratios-vary-across-cities-of-different-sizes-and-how-did-these-patterns-change-between-2000-and-2020" id="toc-question-how-do-dependency-ratios-vary-across-cities-of-different-sizes-and-how-did-these-patterns-change-between-2000-and-2020" class="nav-link" data-scroll-target="#question-how-do-dependency-ratios-vary-across-cities-of-different-sizes-and-how-did-these-patterns-change-between-2000-and-2020">Question: How do dependency ratios vary across cities of different sizes, and how did these patterns change between 2000 and 2020?</a></li>
+  <li><a href="#downloading-the-gudd-dataset" id="toc-downloading-the-gudd-dataset" class="nav-link" data-scroll-target="#downloading-the-gudd-dataset">Downloading the GUDD Dataset</a></li>
+  </ul></li>
   <li><a href="#working-with-the-gudd-dataset" id="toc-working-with-the-gudd-dataset" class="nav-link" data-scroll-target="#working-with-the-gudd-dataset">Working with the GUDD Dataset</a>
   <ul>
-  <li><a href="#building-the-age-sex-pyramids-for-a-country-of-interest" id="toc-building-the-age-sex-pyramids-for-a-country-of-interest" class="nav-link" data-scroll-target="#building-the-age-sex-pyramids-for-a-country-of-interest">Building the Age-Sex Pyramids for a country of interest</a></li>
+  <li><a href="#step-1-load-the-gudd-csv-file-into-a-pandas-dataframe" id="toc-step-1-load-the-gudd-csv-file-into-a-pandas-dataframe" class="nav-link" data-scroll-target="#step-1-load-the-gudd-csv-file-into-a-pandas-dataframe">Step 1: Load the GUDD CSV file into a pandas DataFrame</a></li>
+  <li><a href="#step-2-calculating-dependency-ratios" id="toc-step-2-calculating-dependency-ratios" class="nav-link" data-scroll-target="#step-2-calculating-dependency-ratios">Step 2: Calculating dependency ratios</a></li>
+  <li><a href="#step-3-assigning-city-size-classes" id="toc-step-3-assigning-city-size-classes" class="nav-link" data-scroll-target="#step-3-assigning-city-size-classes">Step 3: Assigning city size classes</a></li>
   </ul></li>
-  <li><a href="#demographic-changes-in-gudd-dataset-from-2000-to-2020" id="toc-demographic-changes-in-gudd-dataset-from-2000-to-2020" class="nav-link" data-scroll-target="#demographic-changes-in-gudd-dataset-from-2000-to-2020">Demographic Changes in GUDD Dataset from 2000 to 2020</a>
+  <li><a href="#analysis-of-gudd-demographic-changes" id="toc-analysis-of-gudd-demographic-changes" class="nav-link" data-scroll-target="#analysis-of-gudd-demographic-changes">Analysis of GUDD Demographic Changes</a>
   <ul>
-  <li><a href="#changes-in-dependency-ratios-by-continent" id="toc-changes-in-dependency-ratios-by-continent" class="nav-link" data-scroll-target="#changes-in-dependency-ratios-by-continent">Changes in Dependency Ratios by Continent</a></li>
-  <li><a href="#changes-in-sex-ratios-by-continent" id="toc-changes-in-sex-ratios-by-continent" class="nav-link" data-scroll-target="#changes-in-sex-ratios-by-continent">Changes in sex ratios by continent</a></li>
-  <li><a href="#visualizing-demographic-changes" id="toc-visualizing-demographic-changes" class="nav-link" data-scroll-target="#visualizing-demographic-changes">Visualizing Demographic Changes</a></li>
-  <li><a href="#visualizing-changes-in-dependency-ratios-and-sex-ratios" id="toc-visualizing-changes-in-dependency-ratios-and-sex-ratios" class="nav-link" data-scroll-target="#visualizing-changes-in-dependency-ratios-and-sex-ratios">Visualizing changes in dependency ratios and sex ratios</a></li>
+  <li><a href="#dependency-ratios-by-city-size" id="toc-dependency-ratios-by-city-size" class="nav-link" data-scroll-target="#dependency-ratios-by-city-size">Dependency Ratios by City Size</a>
+  <ul class="collapse">
+  <li><a href="#median-dependency-ratios-by-size-class-2000-and-2020" id="toc-median-dependency-ratios-by-size-class-2000-and-2020" class="nav-link" data-scroll-target="#median-dependency-ratios-by-size-class-2000-and-2020">Median dependency ratios by size class, 2000 and 2020</a></li>
+  <li><a href="#does-the-size-gradient-differ-by-continent" id="toc-does-the-size-gradient-differ-by-continent" class="nav-link" data-scroll-target="#does-the-size-gradient-differ-by-continent">Does the size gradient differ by continent?</a></li>
+  </ul></li>
+  <li><a href="#age-sex-pyramids-small-vs.-large-cities" id="toc-age-sex-pyramids-small-vs.-large-cities" class="nav-link" data-scroll-target="#age-sex-pyramids-small-vs.-large-cities">Age-sex pyramids: small vs.&nbsp;large cities</a></li>
+  <li><a href="#how-dependency-ratios-changed-by-city-size-20002020" id="toc-how-dependency-ratios-changed-by-city-size-20002020" class="nav-link" data-scroll-target="#how-dependency-ratios-changed-by-city-size-20002020">How Dependency Ratios Changed by City Size, 2000–2020</a>
+  <ul class="collapse">
+  <li><a href="#change-in-dependency-ratios-by-size-class" id="toc-change-in-dependency-ratios-by-size-class" class="nav-link" data-scroll-target="#change-in-dependency-ratios-by-size-class">Change in dependency ratios by size class</a></li>
+  <li><a href="#mapping-dependency-ratios-by-city-size" id="toc-mapping-dependency-ratios-by-city-size" class="nav-link" data-scroll-target="#mapping-dependency-ratios-by-city-size">Mapping Dependency Ratios by City Size</a></li>
+  </ul></li>
   </ul></li>
   <li><a href="#conclusion-and-discussion" id="toc-conclusion-and-discussion" class="nav-link" data-scroll-target="#conclusion-and-discussion">Conclusion and Discussion</a></li>
   </ul>
@@ -524,7 +538,7 @@ gtag('config', 'G-45WWDMVLWW', { 'anonymize_ip': true});
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title d-none d-lg-block">Demographic Changes in the GUDD dataset</h1>
+<h1 class="title d-none d-lg-block">Exploring Demographic Changes by City Size in the GUDD dataset</h1>
 </div>
 
 
@@ -534,7 +548,7 @@ gtag('config', 'G-45WWDMVLWW', { 'anonymize_ip': true});
     <div>
     <div class="quarto-title-meta-heading">Author</div>
     <div class="quarto-title-meta-contents">
-             <p>Juan F. Martinez </p>
+             <p>Andrew Zimmer, Dana R. Thomson, Juan F. Martinez </p>
           </div>
   </div>
     
@@ -547,43 +561,79 @@ gtag('config', 'G-45WWDMVLWW', { 'anonymize_ip': true});
 </header>
 
 
-<p>The Global Urban Demographic Dataset (GUDD), version 1 provides a comprehensive overview of demographic changes in urban areas worldwide. This analysis focuses on the key trends observed in Gudd, highlighting shifts in population size, age distribution, and migration patterns over the past two decades.</p>
-<p>In this tutorial, we will explore demographic changes in dependency ratios–including youg and old dependency ratios– male-female ratios in young, working and elderly populations, and their implications for urban planning and policy-making. We will also examine how age-sex pyramid structures have evolved in Gudd, providing insights into the changing needs of the population.</p>
-<p>We will use Python to analyze the data, leveraging libraries such as pandas for data manipulation and matplotlib for visualization. The analysis will include:</p>
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
+<p>The Global Urban Demographic Dataset (GUDD), version 1 provides annual age- and sex-specific population estimates for more than 10,000 cities worldwide from 2000 to 2020. Most existing urban demographic data are reported as national averages, which can hide large differences between a country’s small towns and its largest cities. Because GUDD applies one consistent definition of cities across the globe, it allows us to compare cities of every size, including the smaller urban centers that are often overlooked by policymakers and receive less investment.</p>
+<p>The research team also developed the GUDD Explorer, a web-based tool that allows users to visualize and download GUDD’s temporal data for any city in the world. The GUDD Explorer is available at <a href="https://zimmermaps.github.io/urban_demography/gudd-explorer/maps/index.html">https://zimmermaps.github.io/urban_demography/gudd-explorer/maps/index.html</a>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../../images/gudd_images/ss_explorer.PNG" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="GUDD Explorer"><img src="../../images/gudd_images/ss_explorer.PNG" class="img-fluid figure-img" width="500" alt="GUDD Explorer"></a></p>
+<figcaption>GUDD Explorer</figcaption>
+</figure>
+</div>
+<hr>
+<p>In this tutorial, we will explore how dependency ratios differ across the urban continuum, from small towns to megacities, and how they changed between 2000 and 2020. Dependency ratios compare the population typically outside the workforce to the <strong>working-age population</strong> (aged 15–64).</p>
+<p>The <strong>young dependency ratio</strong> counts children aged 0–14, the <strong>old dependency ratio</strong> counts adults aged 65 and over, and the total dependency ratio combines both. High ratios signal growing demand for schools, childcare, healthcare and elder care, while low ratios point to a large working-age population that can support economic growth.</p>
+<p>By grouping cities into five size classes, we test whether smaller cities carry a heavier dependency burden than larger ones. We will also examine how age-sex pyramid structures differ between small and large cities, providing insights into the changing needs of urban populations and their implications for urban planning and policy-making.</p>
+<section id="question-how-do-dependency-ratios-vary-across-cities-of-different-sizes-and-how-did-these-patterns-change-between-2000-and-2020" class="level3">
+<h3 class="anchored" data-anchor-id="question-how-do-dependency-ratios-vary-across-cities-of-different-sizes-and-how-did-these-patterns-change-between-2000-and-2020">Question: How do dependency ratios vary across cities of different sizes, and how did these patterns change between 2000 and 2020?</h3>
+<p>We will use Python to analyze the data, leveraging libraries such as pandas for data manipulation, geopandas for spatial data, and matplotlib and numpy for visualization. The analysis will include:</p>
 <ul>
 <li>Downloading and working with the GUDD dataset</li>
-<li>Using geoparquet static boundaries to determine temporal changes in demographic characteristics</li>
+<li>Using static city boundaries to ensure that changes over time reflect demographic change rather than urban expansion</li>
+<li>Grouping cities into size classes and comparing dependency ratios across them</li>
 <li>Visualizing changes in age-sex pyramids and dependency ratios</li>
-<li>Interpreting the results to inform urban planning and policy decisions</li>
+<li>Interpreting the results to inform urban planning and policy decisions for cities of different sizes</li>
 </ul>
+</section>
 <section id="downloading-the-gudd-dataset" class="level2">
 <h2 class="anchored" data-anchor-id="downloading-the-gudd-dataset">Downloading the GUDD Dataset</h2>
-<p>THe GUDD dataset was developed by Andrew Zimmer, Nina Brooks, Andrea E. Gaughan &amp; Cascade Tuholske. Their work can be cited as follows:</p>
+<p>The GUDD dataset was developed by Andrew Zimmer, Nina Brooks, Andrea E. Gaughan &amp; Cascade Tuholske.</p>
+<p>::: {.callout-note title=” Their work can be cited as follows:“}</p>
 <p>Zimmer, A., Brooks, N., Gaughan, A.E. et al.&nbsp;Global divergence in urban demographic change and migration patterns. Nat Cities 3, 599–607 (2026). <a href="https://doi.org/10.1038/s44284-026-00447-7">https://doi.org/10.1038/s44284-026-00447-7</a></p>
-<p>The GUDD dataset is available for download from the Harvard Dataverse. You can access the dataset using the following link: <a href="https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/GMV8WG">GUDD Dataset</a>.</p>
-<p>We will use the gudd_static_boundaries_lookup.geoparquet file as a reference for the static boundaries of Gudd, which will help us analyze demographic changes over time. Using the static boundaries, we can control for spatial variations and focus on temporal changes in demographic characteristics.</p>
-<p>The geoparquet file contains the spatial geometries of the static boundaries, as well as a year field and an ID field that can be used to link the boundaries to the demographic data. Since the boudnaries are static, the year field will be the same for all records, but it is important to note that the demographic data may vary over time. We will use the ID field to link the static boundaries to the demographic data in the GUDD dataset.</p>
-<p>Download the CSV file <code>gudd_all_static_boundaries.csv</code> that contains raw population counts for each age-sex cohort, derived using static boundaries. The CSV file is also available from the Harvard Dataverse.</p>
+<p>:::</p>
+<p>GUDD was built by overlaying WorldPop’s annual 1 km age-sex population grids on city boundaries from the Global Human Settlement Layer Urban Centre Database (GHS-UCDB), which includes cities with at least 50,000 people. It is the first globally consistent city-level dataset of this kind, which is what makes size comparisons possible.</p>
+<p>The GUDD dataset is available for download from the Harvard Dataverse. You can access the dataset using the following link: <a href="https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/GMV8WG">GUDD Dataset</a>. Download three files:<br>
+</p>
+<ul>
+<li>gudd_all_static_boundaries.csv: population counts for each age-sex cohort, for every city and year</li>
+<li>gudd_change_2000_2020_static_boundaries.csv: changes in dependency ratios and other indicators between 2000 and 2020</li>
+<li>gudd_static_boundaries_lookup.geoparquet: the city boundaries, used for mapping</li>
+</ul>
+<p>We will use the gudd_static_boundaries_lookup.geoparquet file for the static boundaries of GUDD cities. Static boundaries ensure that changes reflect temporal changes in demographic characteristics and not urban expansion.</p>
+<p>The geoparquet file contains the spatial geometries of the static boundaries, as well as a boundary_year field and an ID field (ID_UC_G0) that can be used to link the boundaries to the demographic data. Since the boundaries are static, the year field will be 2020 for all records, while the demographic data vary by year. We will use the ID field to link the static boundaries to the demographic data in the GUDD dataset.</p>
+<p>Download the CSV file gudd_all_static_boundaries.csv that contains raw population counts for each age-sex cohort, derived using static boundaries. We use these counts to calculate dependency ratios for each city and year, and to group cities by size. The CSV file is also available from the Harvard Dataverse.</p>
 </section>
-<section id="working-with-the-gudd-dataset" class="level2">
-<h2 class="anchored" data-anchor-id="working-with-the-gudd-dataset">Working with the GUDD Dataset</h2>
-<p>First, we will load the GUDD CSV file into a pandas DataFrame. We will then explore the dataset to understand its structure and contents. The GUDD dataset contains information about population counts for different age-sex cohorts, which will be used to analyze demographic changes over time.</p>
-<section id="building-the-age-sex-pyramids-for-a-country-of-interest" class="level3">
-<h3 class="anchored" data-anchor-id="building-the-age-sex-pyramids-for-a-country-of-interest">Building the Age-Sex Pyramids for a country of interest</h3>
-<p>We can start by working with the GUDD all static boundaries CSV, which provides 5-year age groups and sex-specific population data. This data will be used to create age-sex pyramids that visualize the demographic structure of the population over time.</p>
-<p>Let’s load the GUDD CSV file into a pandas DataFrame and preview the table columns and head. We will also check for any missing values in the dataset.</p>
-<div id="c4423399" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+</section>
+<section id="working-with-the-gudd-dataset" class="level1">
+<h1>Working with the GUDD Dataset</h1>
+<section id="step-1-load-the-gudd-csv-file-into-a-pandas-dataframe" class="level2">
+<h2 class="anchored" data-anchor-id="step-1-load-the-gudd-csv-file-into-a-pandas-dataframe">Step 1: Load the GUDD CSV file into a pandas DataFrame</h2>
+<p>First, we will load the GUDD CSV file into a <code>pandas</code> DataFrame and prepare three attributes: a combined 0-4 age group, dependency ratios for each city and year, and a size class for each city.</p>
+<p>Each row of the GUDD CSV is one city in one year, with population counts by sex and 5-year age group. Let’s load it and preview the table columns.</p>
+<div id="8db278e4" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a> </span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># define the path to the GUDD CSV file</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>gudd_all_csv_path <span class="op">=</span> <span class="vs">r"D:</span><span class="er">\</span><span class="vs">jmartine</span><span class="er">\</span><span class="vs">user_guides</span><span class="er">\</span><span class="vs">gudd</span><span class="er">\</span><span class="vs">gudd_all_static_boundaries</span><span class="dv">.</span><span class="vs">csv"</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># load the GUDD CSV file into a pandas DataFrame</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>gudd_all_data <span class="op">=</span> pd.read_csv(gudd_all_csv_path)</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># preview the table columns and head</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(gudd_all_data.columns) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># define data directory</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>data_dir <span class="op">=</span> <span class="vs">r"&lt;DIRECTORY_PATH&gt;"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="8a457095" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># define the path to the GUDD CSV file (change this to where you saved it)</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>gudd_all_csv_path <span class="op">=</span> <span class="vs">r"gudd_all_static_boundaries</span><span class="dv">.</span><span class="vs">csv"</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co"># load the GUDD CSV file into a pandas DataFrame</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>gudd_all_data <span class="op">=</span> pd.read_csv(os.path.join(data_dir, gudd_all_csv_path))</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co"># preview the table columns</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(gudd_all_data.columns)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Index(['ID_UC_G0', 'year', 'f_00', 'f_01', 'f_05', 'f_10', 'f_15', 'f_20',
        'f_25', 'f_30', 'f_35', 'f_40', 'f_45', 'f_50', 'f_55', 'f_60', 'f_65',
@@ -594,325 +644,364 @@ gtag('config', 'G-45WWDMVLWW', { 'anonymize_ip': true});
       dtype='str')</code></pre>
 </div>
 </div>
-<p>According to the GUDD readme file, the dataset contains columns for irregular age groups for Ages &lt;1 and 1-4. All other age groups are in 5-year intervals, up to 80+. The dataset also includes columns for sex-specific population counts, as well as total population counts for each age group.</p>
-<p>We can combine the irregular age groups into a single age group of 0-4, and then create a new column for the 5-year age groups. This will allow us to create age-sex pyramids that are consistent across all age groups.</p>
-<div id="9c3761bf" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">## add a new column that sums f_00 and f_01, and m_00 and m_01, to create a new age group of 0-4</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>gudd_all_data[<span class="st">'f_0_4'</span>] <span class="op">=</span> gudd_all_data[<span class="st">'f_00'</span>] <span class="op">+</span> gudd_all_data[<span class="st">'f_01'</span>]</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>gudd_all_data[<span class="st">'m_0_4'</span>] <span class="op">=</span> gudd_all_data[<span class="st">'m_00'</span>] <span class="op">+</span> gudd_all_data[<span class="st">'m_01'</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>According to the GUDD readme file, the dataset contains columns for irregular age groups for Ages &lt;1 (<code>_00</code>) and 1–4 (<code>_01</code>). All other age groups are in 5-year intervals, up to 80+. Columns starting with f_ are female counts and m_ are male counts.</p>
+<p>We can combine the irregular age groups into a single age group of 0–4 so that every age group spans five years.</p>
+<div id="9c3761bf" class="cell" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># combine &lt;1 and 1-4 into a single 0-4 age group</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>gudd_all_data[<span class="st">'f_0_4'</span>] <span class="op">=</span> gudd_all_data[<span class="st">'f_00'</span>] <span class="op">+</span> gudd_all_data[<span class="st">'f_01'</span>]</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>gudd_all_data[<span class="st">'m_0_4'</span>] <span class="op">=</span> gudd_all_data[<span class="st">'m_00'</span>] <span class="op">+</span> gudd_all_data[<span class="st">'m_01'</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Now that our data is prepared we can create a function to generate age-sex pyramids by inputting the country and years of interest as required parameters.</p>
-<p>These visualizations will help us understand how the population structure has changed over time, providing insights into demographic trends and potential implications for urban planning and policy-making.</p>
-<p>To visualize the age-sex pyramids, we will use the <code>matplotlib</code> and <code>numpy</code> libraries to create bar charts that represent the population counts for each age-sex cohort. The x-axis will represent the population counts, while the y-axis will represent the age groups. We will create separate bars for males and females, allowing us to compare the population distribution between the two sexes.</p>
-<div id="63230102" class="cell" data-execution_count="88">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">## select columns of interest for age-sex cohorts</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>f_age_sex_columns <span class="op">=</span> [<span class="st">'f_0_4'</span>, <span class="st">'f_05'</span>, <span class="st">'f_10'</span>, <span class="st">'f_15'</span>, </span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>                     <span class="st">'f_20'</span>, <span class="st">'f_25'</span>, <span class="st">'f_30'</span>, <span class="st">'f_35'</span>, </span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>                     <span class="st">'f_40'</span>, <span class="st">'f_45'</span>, <span class="st">'f_50'</span>, <span class="st">'f_55'</span>, </span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>                     <span class="st">'f_60'</span>, <span class="st">'f_65'</span>, <span class="st">'f_70'</span>, <span class="st">'f_75'</span>, <span class="st">'f_80'</span>]</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>m_age_sex_columns <span class="op">=</span> [<span class="st">'m_0_4'</span>, <span class="st">'m_05'</span>, <span class="st">'m_10'</span>, <span class="st">'m_15'</span>, </span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>                     <span class="st">'m_20'</span>, <span class="st">'m_25'</span>, <span class="st">'m_30'</span>, <span class="st">'m_35'</span>, </span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>                     <span class="st">'m_40'</span>, <span class="st">'m_45'</span>, <span class="st">'m_50'</span>, <span class="st">'m_55'</span>, </span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>                     <span class="st">'m_60'</span>, <span class="st">'m_65'</span>, <span class="st">'m_70'</span>, <span class="st">'m_75'</span>, <span class="st">'m_80'</span>]</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a> </span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a> </span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Age group labels</span></span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>age_groups <span class="op">=</span> [</span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    <span class="st">'0-4'</span>, <span class="st">'5-9'</span>, <span class="st">'10-14'</span>, <span class="st">'15-19'</span>, <span class="st">'20-24'</span>,</span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>    <span class="st">'25-29'</span>, <span class="st">'30-34'</span>, <span class="st">'35-39'</span>, <span class="st">'40-44'</span>, <span class="st">'45-49'</span>,</span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    <span class="st">'50-54'</span>, <span class="st">'55-59'</span>, <span class="st">'60-64'</span>, <span class="st">'65-69'</span>, <span class="st">'70-74'</span>,</span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>    <span class="st">'75-79'</span>, <span class="st">'80+'</span></span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>]</span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a> </span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_population_pyramid(df, country, year1<span class="op">=</span><span class="dv">2000</span>, year2<span class="op">=</span><span class="dv">2020</span>):</span>
-<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>   </span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Filter country</span></span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>    country_df <span class="op">=</span> df[df[<span class="st">'Country'</span>] <span class="op">==</span> country]</span>
-<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Get observations for each year</span></span>
-<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>    data1 <span class="op">=</span> country_df[country_df[<span class="st">'year'</span>] <span class="op">==</span> year1]</span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>    data2 <span class="op">=</span> country_df[country_df[<span class="st">'year'</span>] <span class="op">==</span> year2]</span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> data1.empty <span class="kw">or</span> data2.empty:</span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(</span>
-<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f"Missing data for </span><span class="sc">{</span>country<span class="sc">}</span><span class="ss"> in </span><span class="sc">{</span>year1<span class="sc">}</span><span class="ss"> or </span><span class="sc">{</span>year2<span class="sc">}</span><span class="ss">"</span></span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Extract population values</span></span>
-<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Assumes one row per country/year</span></span>
-<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>    data1 <span class="op">=</span> data1.iloc[<span class="dv">0</span>]</span>
-<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>    data2 <span class="op">=</span> data2.iloc[<span class="dv">0</span>]</span>
-<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>    m1 <span class="op">=</span> data1[m_age_sex_columns].to_numpy(dtype<span class="op">=</span><span class="bu">float</span>)[::<span class="op">-</span><span class="dv">1</span>]</span>
-<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>    f1 <span class="op">=</span> data1[f_age_sex_columns].to_numpy(dtype<span class="op">=</span><span class="bu">float</span>)[::<span class="op">-</span><span class="dv">1</span>]</span>
-<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>    m2 <span class="op">=</span> data2[m_age_sex_columns].to_numpy(dtype<span class="op">=</span><span class="bu">float</span>)[::<span class="op">-</span><span class="dv">1</span>]</span>
-<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>    f2 <span class="op">=</span> data2[f_age_sex_columns].to_numpy(dtype<span class="op">=</span><span class="bu">float</span>)[::<span class="op">-</span><span class="dv">1</span>]</span>
-<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Reverse age labels</span></span>
-<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>    age_labels <span class="op">=</span> age_groups[::<span class="op">-</span><span class="dv">1</span>]</span>
-<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> np.arange(<span class="bu">len</span>(age_labels))</span>
-<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Create figure</span></span>
-<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>    fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">9</span>))</span>
-<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Year 1 - lighter colors</span></span>
-<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a>    ax.barh(</span>
-<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a>        y, <span class="op">-</span>m1,</span>
-<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span><span class="st">'#A9C9E8'</span>,</span>
-<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a>        label<span class="op">=</span><span class="ss">f'Male </span><span class="sc">{</span>year1<span class="sc">}</span><span class="ss">'</span>,</span>
-<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a>        height<span class="op">=</span><span class="fl">0.8</span>,</span>
-<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a>        edgecolor<span class="op">=</span><span class="st">'white'</span></span>
-<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>    ax.barh(</span>
-<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>        y, f1,</span>
-<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span><span class="st">'#F2B6C2'</span>,</span>
-<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>        label<span class="op">=</span><span class="ss">f'Female </span><span class="sc">{</span>year1<span class="sc">}</span><span class="ss">'</span>,</span>
-<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a>        height<span class="op">=</span><span class="fl">0.8</span>,</span>
-<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a>        edgecolor<span class="op">=</span><span class="st">'white'</span></span>
-<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Year 2 - darker colors</span></span>
-<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a>    ax.barh(</span>
-<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a>        y, <span class="op">-</span>m2,</span>
-<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span><span class="st">'#27699E'</span>,</span>
-<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a>        label<span class="op">=</span><span class="ss">f'Male </span><span class="sc">{</span>year2<span class="sc">}</span><span class="ss">'</span>,</span>
-<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a>        height<span class="op">=</span><span class="fl">0.4</span></span>
-<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a>    ax.barh(</span>
-<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a>        y, f2,</span>
-<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span><span class="st">'#C84D70'</span>,</span>
-<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a>        label<span class="op">=</span><span class="ss">f'Female </span><span class="sc">{</span>year2<span class="sc">}</span><span class="ss">'</span>,</span>
-<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a>        height<span class="op">=</span><span class="fl">0.4</span></span>
-<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Center line</span></span>
-<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>    ax.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)</span>
-<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Labels</span></span>
-<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a>    ax.set_yticks(y)</span>
-<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a>    ax.set_yticklabels(age_labels)</span>
-<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(<span class="st">'Age group'</span>)</span>
-<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">'Population'</span>)</span>
-<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Symmetric horizontal scale</span></span>
-<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a>    max_population <span class="op">=</span> np.nanmax([m1, f1, m2, f2])</span>
-<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a>    ax.set_xlim(</span>
-<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a>        <span class="op">-</span>max_population <span class="op">*</span> <span class="fl">1.1</span>,</span>
-<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a>        max_population <span class="op">*</span> <span class="fl">1.1</span></span>
-<span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a>    ax.xaxis.set_major_formatter(</span>
-<span id="cb4-114"><a href="#cb4-114" aria-hidden="true" tabindex="-1"></a>        plt.FuncFormatter(<span class="kw">lambda</span> x, _: <span class="ss">f'</span><span class="sc">{</span><span class="bu">abs</span>(x)<span class="sc">:,.0f}</span><span class="ss">'</span>)</span>
-<span id="cb4-115"><a href="#cb4-115" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb4-116"><a href="#cb4-116" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-117"><a href="#cb4-117" aria-hidden="true" tabindex="-1"></a>    ax.set_title(</span>
-<span id="cb4-118"><a href="#cb4-118" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f'Population Pyramid: </span><span class="sc">{</span>country<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span>year1<span class="sc">}</span><span class="ss"> vs. </span><span class="sc">{</span>year2<span class="sc">}</span><span class="ss">)'</span>,</span>
-<span id="cb4-119"><a href="#cb4-119" aria-hidden="true" tabindex="-1"></a>        fontsize<span class="op">=</span><span class="dv">16</span>,</span>
-<span id="cb4-120"><a href="#cb4-120" aria-hidden="true" tabindex="-1"></a>        fontweight<span class="op">=</span><span class="st">'bold'</span></span>
-<span id="cb4-121"><a href="#cb4-121" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb4-122"><a href="#cb4-122" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-123"><a href="#cb4-123" aria-hidden="true" tabindex="-1"></a>    ax.grid(axis<span class="op">=</span><span class="st">'x'</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
-<span id="cb4-124"><a href="#cb4-124" aria-hidden="true" tabindex="-1"></a>    ax.set_axisbelow(<span class="va">True</span>)</span>
-<span id="cb4-125"><a href="#cb4-125" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a>    ax.legend(</span>
-<span id="cb4-127"><a href="#cb4-127" aria-hidden="true" tabindex="-1"></a>        loc<span class="op">=</span><span class="st">'lower center'</span>,</span>
-<span id="cb4-128"><a href="#cb4-128" aria-hidden="true" tabindex="-1"></a>        bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="op">-</span><span class="fl">0.13</span>),</span>
-<span id="cb4-129"><a href="#cb4-129" aria-hidden="true" tabindex="-1"></a>        ncol<span class="op">=</span><span class="dv">4</span>,</span>
-<span id="cb4-130"><a href="#cb4-130" aria-hidden="true" tabindex="-1"></a>        frameon<span class="op">=</span><span class="va">False</span></span>
-<span id="cb4-131"><a href="#cb4-131" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb4-132"><a href="#cb4-132" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb4-133"><a href="#cb4-133" aria-hidden="true" tabindex="-1"></a>    ax.invert_yaxis()</span>
-<span id="cb4-134"><a href="#cb4-134" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-135"><a href="#cb4-135" aria-hidden="true" tabindex="-1"></a>    plt.tight_layout()</span>
-<span id="cb4-136"><a href="#cb4-136" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
-<span id="cb4-137"><a href="#cb4-137" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-138"><a href="#cb4-138" aria-hidden="true" tabindex="-1"></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="step-2-calculating-dependency-ratios" class="level2">
+<h2 class="anchored" data-anchor-id="step-2-calculating-dependency-ratios">Step 2: Calculating dependency ratios</h2>
+<p>Next, we add up the population in each broad age group and calculate the three dependency ratios for every city and year. Young dependents are aged 0–14, the working-age population is 15–64, and old dependents are 65 and over.</p>
+<div id="c4423399" class="cell" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># age-group suffixes for each broad age group</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>young_cols <span class="op">=</span> [<span class="st">'0_4'</span>, <span class="st">'05'</span>, <span class="st">'10'</span>]</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>working_cols <span class="op">=</span> [<span class="st">'15'</span>, <span class="st">'20'</span>, <span class="st">'25'</span>, <span class="st">'30'</span>, <span class="st">'35'</span>, <span class="st">'40'</span>, <span class="st">'45'</span>, <span class="st">'50'</span>, <span class="st">'55'</span>, <span class="st">'60'</span>]</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>old_cols <span class="op">=</span> [<span class="st">'65'</span>, <span class="st">'70'</span>, <span class="st">'75'</span>, <span class="st">'80'</span>]</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sum_both_sexes(df, suffixes):</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Sum female and male counts for the given age-group suffixes."""</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    cols <span class="op">=</span> [<span class="ss">f'</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">'</span> <span class="cf">for</span> s <span class="kw">in</span> (<span class="st">'f'</span>, <span class="st">'m'</span>) <span class="cf">for</span> a <span class="kw">in</span> suffixes]</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> df[cols].<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>gudd_all_data[<span class="st">'young_pop'</span>] <span class="op">=</span> sum_both_sexes(gudd_all_data, young_cols)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>gudd_all_data[<span class="st">'working_pop'</span>] <span class="op">=</span> sum_both_sexes(gudd_all_data, working_cols)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>gudd_all_data[<span class="st">'old_pop'</span>] <span class="op">=</span> sum_both_sexes(gudd_all_data, old_cols)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>gudd_all_data[<span class="st">'total_pop'</span>] <span class="op">=</span> (gudd_all_data[<span class="st">'young_pop'</span>]</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>                              <span class="op">+</span> gudd_all_data[<span class="st">'working_pop'</span>]</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>                              <span class="op">+</span> gudd_all_data[<span class="st">'old_pop'</span>])</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="co"># dependency ratios</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>gudd_all_data[<span class="st">'young_dr'</span>] <span class="op">=</span> gudd_all_data[<span class="st">'young_pop'</span>] <span class="op">/</span> gudd_all_data[<span class="st">'working_pop'</span>]</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>gudd_all_data[<span class="st">'old_dr'</span>] <span class="op">=</span> gudd_all_data[<span class="st">'old_pop'</span>] <span class="op">/</span> gudd_all_data[<span class="st">'working_pop'</span>]</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>gudd_all_data[<span class="st">'total_dr'</span>] <span class="op">=</span> gudd_all_data[<span class="st">'young_dr'</span>] <span class="op">+</span> gudd_all_data[<span class="st">'old_dr'</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Now we can use this function to create age-sex pyramids for the years 2000 and 2020 allowing us to select a country of interest. The function will take the DataFrame, country name, and years as input parameters, and will generate the age-sex pyramids for the specified years.</p>
-<div id="67988822" class="cell" data-execution_count="94">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>plot_population_pyramid(</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    gudd_all_data,</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    country<span class="op">=</span><span class="st">'Barbados'</span>,</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    year1<span class="op">=</span><span class="dv">2000</span>,</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    year2<span class="op">=</span><span class="dv">2020</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="step-3-assigning-city-size-classes" class="level2">
+<h2 class="anchored" data-anchor-id="step-3-assigning-city-size-classes">Step 3: Assigning city size classes</h2>
+<p>We group cities into the five size classes used by Zimmer et al.&nbsp;(2026), based on each city’s 2020 population. Each city keeps the same class in every year, so changes over time are compared within a fixed group of cities. GHS-UCDB lists cities with at least 50,000 people, but GUDD’s WorldPop-based counts can be lower, so the smallest class holds cities below 50,000 in the GUDD estimates.</p>
+<div id="63230102" class="cell" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>size_bins <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">50_000</span>, <span class="dv">300_000</span>, <span class="dv">1_000_000</span>, <span class="dv">5_000_000</span>, np.inf]</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>size_labels <span class="op">=</span> [<span class="st">'&lt;50k'</span>, <span class="st">'50k-300k'</span>, <span class="st">'300k-1M'</span>, <span class="st">'1M-5M'</span>, <span class="st">'&gt;5M'</span>]</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2020 population for each city</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>pop_2020 <span class="op">=</span> (gudd_all_data.loc[gudd_all_data[<span class="st">'year'</span>] <span class="op">==</span> <span class="dv">2020</span>, [<span class="st">'ID_UC_G0'</span>, <span class="st">'total_pop'</span>]]</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>            .rename(columns<span class="op">=</span>{<span class="st">'total_pop'</span>: <span class="st">'pop_2020'</span>}))</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co"># assign a size class to each city</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>pop_2020[<span class="st">'size_class'</span>] <span class="op">=</span> pd.cut(pop_2020[<span class="st">'pop_2020'</span>], bins<span class="op">=</span>size_bins,</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>                                labels<span class="op">=</span>size_labels, right<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="co"># add the size class to every year of data for that city</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>gudd_all_data <span class="op">=</span> gudd_all_data.merge(pop_2020[[<span class="st">'ID_UC_G0'</span>, <span class="st">'size_class'</span>]],</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>                                    on<span class="op">=</span><span class="st">'ID_UC_G0'</span>, how<span class="op">=</span><span class="st">'left'</span>)</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="co"># how many cities fall in each class?</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pop_2020[<span class="st">'size_class'</span>].value_counts().sort_index())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>size_class
+&lt;50k        4887
+50k-300k    5176
+300k-1M      887
+1M-5M        331
+&gt;5M           70
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="analysis-of-gudd-demographic-changes" class="level1">
+<h1>Analysis of GUDD Demographic Changes</h1>
+<p>Next, we will analyze the demographic changes in the GUDD dataset from 2000 to 2020. We will examine how dependency ratios vary across cities of different sizes and how these patterns changed over the two decades. We’ll compare age-sex pyramids for small and large cities, and explore whether the size gradient differs by continent.</p>
+<section id="dependency-ratios-by-city-size" class="level2">
+<h2 class="anchored" data-anchor-id="dependency-ratios-by-city-size">Dependency Ratios by City Size</h2>
+<section id="median-dependency-ratios-by-size-class-2000-and-2020" class="level3">
+<h3 class="anchored" data-anchor-id="median-dependency-ratios-by-size-class-2000-and-2020">Median dependency ratios by size class, 2000 and 2020</h3>
+<p>We use medians rather than means so that a few extreme cities don’t drive the results, following Zimmer et al.&nbsp;(2026). Each city counts once, regardless of its population.</p>
+<div id="67988822" class="cell" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>dr_by_size <span class="op">=</span> (gudd_all_data[gudd_all_data[<span class="st">'year'</span>].isin([<span class="dv">2000</span>, <span class="dv">2020</span>])]</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>              .groupby([<span class="st">'size_class'</span>, <span class="st">'year'</span>], observed<span class="op">=</span><span class="va">True</span>)[[<span class="st">'young_dr'</span>, <span class="st">'old_dr'</span>, <span class="st">'total_dr'</span>]]</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>              .median()</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>              .<span class="bu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>              .unstack(<span class="st">'year'</span>))</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(dr_by_size)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>           young_dr       old_dr       total_dr      
+year           2000  2020   2000  2020     2000  2020
+size_class                                           
+&lt;50k           0.61  0.44   0.07  0.09     0.68  0.55
+50k-300k       0.45  0.32   0.09  0.14     0.55  0.52
+300k-1M        0.40  0.30   0.09  0.13     0.52  0.48
+1M-5M          0.40  0.30   0.08  0.12     0.50  0.46
+&gt;5M            0.38  0.28   0.08  0.11     0.47  0.42</code></pre>
+</div>
+</div>
+<p>A chart makes the size gradient easier to see. Each panel shows one ratio, with a line for each year.</p>
+<div id="585fc51e" class="cell" data-execution_count="23">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">16</span>, <span class="dv">5</span>), sharey<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>ratios <span class="op">=</span> [<span class="st">'young_dr'</span>, <span class="st">'old_dr'</span>, <span class="st">'total_dr'</span>]</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>titles <span class="op">=</span> [<span class="st">'Young dependency ratio'</span>, <span class="st">'Old dependency ratio'</span>, <span class="st">'Total dependency ratio'</span>]</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, ratio, title <span class="kw">in</span> <span class="bu">zip</span>(axes, ratios, titles):</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> year, color <span class="kw">in</span> [(<span class="dv">2000</span>, <span class="st">'#A9C9E8'</span>), (<span class="dv">2020</span>, <span class="st">'#27699E'</span>)]:</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>        medians <span class="op">=</span> (gudd_all_data[gudd_all_data[<span class="st">'year'</span>] <span class="op">==</span> year]</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>                   .groupby(<span class="st">'size_class'</span>, observed<span class="op">=</span><span class="va">True</span>)[ratio]</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>                   .median())</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>        ax.plot(medians.index.astype(<span class="bu">str</span>), medians.values,</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>                marker<span class="op">=</span><span class="st">'o'</span>, color<span class="op">=</span>color, label<span class="op">=</span><span class="bu">str</span>(year))</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    ax.set_title(title, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">'City size (2020 population)'</span>)</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>    ax.grid(axis<span class="op">=</span><span class="st">'y'</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">'Median ratio'</span>)</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].legend(frameon<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="gudd_demographic_changes_files/figure-html/cell-5-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="gudd_demographic_changes_files/figure-html/cell-5-output-1.png" class="img-fluid figure-img"></a></p>
+<p><a href="gudd_demographic_changes_files/figure-html/cell-8-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="gudd_demographic_changes_files/figure-html/cell-8-output-1.png" class="img-fluid figure-img"></a></p>
 </figure>
 </div>
 </div>
 </div>
-<p>What are some of the changes in the age-sex pyramids for the country of interest between 2000 and 2020? How do these changes reflect broader demographic trends in the country, and what implications might they have for urban planning and policy-making?</p>
 </section>
-</section>
-<section id="demographic-changes-in-gudd-dataset-from-2000-to-2020" class="level2">
-<h2 class="anchored" data-anchor-id="demographic-changes-in-gudd-dataset-from-2000-to-2020">Demographic Changes in GUDD Dataset from 2000 to 2020</h2>
-<p>We can start by working with the GUDD tabular data that contains demographic changes between 2000 and 2020. The CSV file <code>gudd_change_2000_2020_static_boundaries.csv</code> is used to analyze the changes in population counts for each age-sex cohort over the two decades. We will load this CSV file into a pandas DataFrame and preview its columns and head to understand its structure.</p>
-<div id="56fd28bc" class="cell" data-execution_count="17">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># define the path to the GUDD CSV file</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>gudd_change_csv_path <span class="op">=</span> <span class="vs">r"D:</span><span class="er">\</span><span class="vs">jmartine</span><span class="er">\</span><span class="vs">user_guides</span><span class="er">\</span><span class="vs">gudd</span><span class="er">\</span><span class="vs">gudd_change_2000_2020_static_boundaries</span><span class="dv">.</span><span class="vs">csv"</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co"># load the GUDD CSV file into a pandas DataFrame</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>gudd_change_data <span class="op">=</span> pd.read_csv(gudd_change_csv_path)</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co"># preview the table columns and head</span></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(gudd_change_data.columns) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="does-the-size-gradient-differ-by-continent" class="level3">
+<h3 class="anchored" data-anchor-id="does-the-size-gradient-differ-by-continent">Does the size gradient differ by continent?</h3>
+<p>The paper finds the gradient is steepest in Africa: the median young dependency ratio is close to 0.9 in cities under 50,000, compared with about 0.4 in cities over 300,000. North American and European cities show little difference by size. Let’s check whether our results match.</p>
+<div id="56fd28bc" class="cell" data-execution_count="24">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>young_by_size_continent <span class="op">=</span> (gudd_all_data[gudd_all_data[<span class="st">'year'</span>] <span class="op">==</span> <span class="dv">2020</span>]</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>                           .pivot_table(index<span class="op">=</span><span class="st">'Continent'</span>, columns<span class="op">=</span><span class="st">'size_class'</span>,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>                                        values<span class="op">=</span><span class="st">'young_dr'</span>, aggfunc<span class="op">=</span><span class="st">'median'</span>,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>                                        observed<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>                           .<span class="bu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(young_by_size_continent)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co"># one line per continent</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">6</span>))</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> continent, row <span class="kw">in</span> young_by_size_continent.iterrows():</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    ax.plot(row.index.astype(<span class="bu">str</span>), row.values, marker<span class="op">=</span><span class="st">'o'</span>, label<span class="op">=</span>continent)</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">'City size (2020 population)'</span>)</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">'Median young dependency ratio (2020)'</span>)</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">'Young dependency ratio by city size and continent, 2020'</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>ax.grid(axis<span class="op">=</span><span class="st">'y'</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>ax.legend(frameon<span class="op">=</span><span class="va">False</span>, fontsize<span class="op">=</span><span class="dv">9</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">1.02</span>, <span class="dv">1</span>), loc<span class="op">=</span><span class="st">'upper left'</span>)</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Index(['index', 'young_pop_Delta', 'working_pop_Delta', 'old_pop_Delta',
-       'total_pop_Delta', 'total_dr_Delta', 'young_dr_Delta', 'old_dr_Delta',
-       'women_cba_Delta', 'women_cr_Delta', 'young_sr_Delta',
-       'working_sr_Delta', 'old_sr_Delta', 'total_sr_Delta',
-       'general_fr_Delta', 'ID_UC_G0', 'year', 'sum_births', 'sum_deaths',
-       'natural_change', 'total_migration', 'total_pop_2020',
-       'perc_from_migration', 'Name', 'Country', 'Continent', 'Development',
-       'YearOfBirth', 'YearOfDeath', 'latitude', 'longitude'],
-      dtype='str')</code></pre>
+<pre><code>size_class                        &lt;50k  50k-300k  300k-1M  1M-5M   &gt;5M
+Continent                                                             
+Australia and New Zealand         0.36      0.30     0.26   0.27   NaN
+Central and Southern Asia         0.42      0.45     0.39   0.37  0.32
+Eastern and South-Eastern Asia    0.31      0.27     0.23   0.20  0.18
+Europe                            0.24      0.25     0.25   0.23  0.25
+Latin America and the Caribbean   0.40      0.34     0.33   0.32  0.29
+Northern Africa and Western Asia  0.53      0.47     0.41   0.35  0.39
+Northern America                  0.27      0.28     0.28   0.27  0.26
+Oceania                           0.57      0.38      NaN    NaN   NaN
+Sub-Saharan Africa                0.87      0.67     0.63   0.56  0.47</code></pre>
 </div>
-</div>
-<section id="changes-in-dependency-ratios-by-continent" class="level3">
-<h3 class="anchored" data-anchor-id="changes-in-dependency-ratios-by-continent">Changes in Dependency Ratios by Continent</h3>
-<p>With this information, we can analyze changes in dependency ratios, male-female ratios, and other demographic characteristics over the two decades. This analysis will provide insights into the changing needs of the population and inform urban planning and policy decisions.</p>
-<p>Lets first determine on average how dependency ratios for total, young and old populations have changed between 2000 and 2020 over each continent.</p>
-<div id="61308155" class="cell" data-execution_count="24">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dependency ratio change columns</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>dependency_columns <span class="op">=</span> [</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'total_dr_Delta'</span>,</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">'young_dr_Delta'</span>,</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">'old_dr_Delta'</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>]</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate mean change by continent</span></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>continent_changes <span class="op">=</span> (</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    gudd_change_data</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    .groupby(<span class="st">'Continent'</span>)[dependency_columns]</span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    .mean()</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">round</span>(<span class="dv">3</span>)</span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="co"># sort by total_dr_Delta in descending order</span></span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>continent_changes <span class="op">=</span> continent_changes.sort_values(by<span class="op">=</span><span class="st">'total_dr_Delta'</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(continent_changes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>                                  total_dr_Delta  young_dr_Delta  old_dr_Delta
-Continent                                                                     
-Europe                                     0.061          -0.011         0.072
-Australia and New Zealand                  0.047          -0.018         0.065
-Northern America                           0.029          -0.040         0.069
-Eastern and South-Eastern Asia            -0.049          -0.118         0.068
-Sub-Saharan Africa                        -0.069          -0.072         0.003
-Oceania                                   -0.100          -0.123         0.024
-Northern Africa and Western Asia          -0.121          -0.137         0.016
-Latin America and the Caribbean           -0.131          -0.170         0.039
-Central and Southern Asia                 -0.157          -0.178         0.022</code></pre>
-</div>
-</div>
-<p>What can the changing dependency ratios tell us about the demographic trends in each continent, and how might these trends impact urban planning and policy-making in the future?</p>
-</section>
-<section id="changes-in-sex-ratios-by-continent" class="level3">
-<h3 class="anchored" data-anchor-id="changes-in-sex-ratios-by-continent">Changes in sex ratios by continent</h3>
-<p>Similarly, we can analyze changes in sex ratios for total, young, working and elderly populations over the two decades.</p>
-<div id="ccb651a9" class="cell" data-execution_count="23">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># sex ratio change columns</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>sex_ratio_columns <span class="op">=</span> [</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'young_sr_Delta'</span>, <span class="st">'working_sr_Delta'</span>, <span class="st">'old_sr_Delta'</span>, <span class="st">'total_sr_Delta'</span>,</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>]</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate mean change by continent</span></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>continent_changes_sr <span class="op">=</span> (</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    gudd_change_data</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    .groupby(<span class="st">'Continent'</span>)[sex_ratio_columns]</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    .mean()</span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">round</span>(<span class="dv">3</span>)</span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="co"># sort by total_sr_Delta in descending order</span></span>
-<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>continent_changes_sr <span class="op">=</span> continent_changes_sr.sort_values(by<span class="op">=</span><span class="st">'total_sr_Delta'</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(continent_changes_sr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>                                  young_sr_Delta  working_sr_Delta  \
-Continent                                                            
-Northern Africa and Western Asia           0.001             0.016   
-Central and Southern Asia                  0.012             0.007   
-Oceania                                    0.002             0.003   
-Sub-Saharan Africa                        -0.004            -0.005   
-Australia and New Zealand                 -0.002            -0.002   
-Europe                                     0.003            -0.006   
-Latin America and the Caribbean           -0.002            -0.002   
-Northern America                          -0.000            -0.004   
-Eastern and South-Eastern Asia             0.002             0.003   
-
-                                  old_sr_Delta  total_sr_Delta  
-Continent                                                       
-Northern Africa and Western Asia         0.000           0.015  
-Central and Southern Asia               -0.024           0.001  
-Oceania                                 -0.004          -0.003  
-Sub-Saharan Africa                      -0.052          -0.007  
-Australia and New Zealand                0.006          -0.008  
-Europe                                   0.052          -0.008  
-Latin America and the Caribbean         -0.004          -0.011  
-Northern America                         0.019          -0.011  
-Eastern and South-Eastern Asia          -0.014          -0.013  </code></pre>
-</div>
-</div>
-<p>What can the changing sex ratios tell us about the demographic trends in each continent, and how might these trends impact urban planning and policy-making in the future?</p>
-</section>
-<section id="visualizing-demographic-changes" class="level3">
-<h3 class="anchored" data-anchor-id="visualizing-demographic-changes">Visualizing Demographic Changes</h3>
-<p>To open a geoparquet file in Python, we can use the <code>geopandas</code> library. First, we need to install the library if it is not already installed. We also define the path to the <code>gudd_static_boundaries_lookup.geoparquet</code> file, which contains the static boundaries for Gudd:</p>
-<div id="e9b3088c" class="cell" data-execution_count="25">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co">#define the path to the static boundaries file</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>boundaries_path <span class="op">=</span> <span class="vs">r"D:</span><span class="er">\</span><span class="vs">jmartine</span><span class="er">\</span><span class="vs">user_guides</span><span class="er">\</span><span class="vs">gudd</span><span class="er">\</span><span class="vs">gudd_static_boundaries_lookup</span><span class="dv">.</span><span class="vs">geoparquet"</span></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="co"># open the geoparquet file using geopandas</span></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>gudd_boundaries <span class="op">=</span> gpd.read_parquet(boundaries_path)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Once we have loaded the static boundaries, we can explore the dataset to understand its structure and contents. The <code>gudd_boundaries</code> GeoDataFrame contains information about the geographic boundaries of Gudd, which will be used to analyze demographic changes over time.</p>
-<p>Let’s start with visualizing the static boundaries of Gudd to get a better understanding of the area we are analyzing. We can use the <code>plot</code> method from <code>matplotlib</code> and <code>geopandas</code> to create a simple map of the static boundaries.</p>
-<div id="24b5fb4b" class="cell" data-execution_count="26">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize the static boundaries of Gudd with a thick border line</span></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>gudd_boundaries.plot(edgecolor<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="gudd_demographic_changes_files/figure-html/cell-10-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="gudd_demographic_changes_files/figure-html/cell-10-output-1.png" class="img-fluid figure-img"></a></p>
+<p><a href="gudd_demographic_changes_files/figure-html/cell-9-output-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="gudd_demographic_changes_files/figure-html/cell-9-output-2.png" class="img-fluid figure-img"></a></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Now we can view the tabular data of the static boundaries to see the attributes associated with each boundary. This will help us understand the demographic characteristics of Gudd and how they have changed over time.</p>
-<div id="2aed5895" class="cell" data-execution_count="27">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">#view the column names of the static boundaries</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(gudd_boundaries.columns)</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co"># view the tabular data of the static boundaries</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(gudd_boundaries.head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="age-sex-pyramids-small-vs.-large-cities" class="level2">
+<h2 class="anchored" data-anchor-id="age-sex-pyramids-small-vs.-large-cities">Age-sex pyramids: small vs.&nbsp;large cities</h2>
+<p>Pyramids show where in the age structure small and large cities differ. Because a small city has far fewer people than a megacity, we plot each age-sex group as a share of the total population instead of a raw count. The function adds up all cities in each size class, either worldwide or within one country.</p>
+<div id="61308155" class="cell" data-execution_count="25">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>f_age_sex_columns <span class="op">=</span> [<span class="st">'f_0_4'</span>, <span class="st">'f_05'</span>, <span class="st">'f_10'</span>, <span class="st">'f_15'</span>, <span class="st">'f_20'</span>, <span class="st">'f_25'</span>, <span class="st">'f_30'</span>, <span class="st">'f_35'</span>,</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>                     <span class="st">'f_40'</span>, <span class="st">'f_45'</span>, <span class="st">'f_50'</span>, <span class="st">'f_55'</span>, <span class="st">'f_60'</span>, <span class="st">'f_65'</span>, <span class="st">'f_70'</span>, <span class="st">'f_75'</span>, <span class="st">'f_80'</span>]</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>m_age_sex_columns <span class="op">=</span> [c.replace(<span class="st">'f_'</span>, <span class="st">'m_'</span>) <span class="cf">for</span> c <span class="kw">in</span> f_age_sex_columns]</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>age_groups <span class="op">=</span> [<span class="st">'0-4'</span>, <span class="st">'5-9'</span>, <span class="st">'10-14'</span>, <span class="st">'15-19'</span>, <span class="st">'20-24'</span>, <span class="st">'25-29'</span>, <span class="st">'30-34'</span>, <span class="st">'35-39'</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>              <span class="st">'40-44'</span>, <span class="st">'45-49'</span>, <span class="st">'50-54'</span>, <span class="st">'55-59'</span>, <span class="st">'60-64'</span>, <span class="st">'65-69'</span>, <span class="st">'70-74'</span>, <span class="st">'75-79'</span>, <span class="st">'80+'</span>]</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_size_class_pyramid(df, small_class, large_class, year<span class="op">=</span><span class="dv">2020</span>, country<span class="op">=</span><span class="va">None</span>):</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># filter to one year, and to one country if given</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    data <span class="op">=</span> df[df[<span class="st">'year'</span>] <span class="op">==</span> year]</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> country <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>        data <span class="op">=</span> data[data[<span class="st">'Country'</span>] <span class="op">==</span> country]</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># sum all cities in each size class</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>    totals <span class="op">=</span> (data.groupby(<span class="st">'size_class'</span>, observed<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>              [f_age_sex_columns <span class="op">+</span> m_age_sex_columns].<span class="bu">sum</span>())</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> c <span class="kw">in</span> (small_class, large_class):</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> c <span class="kw">not</span> <span class="kw">in</span> totals.index:</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"No cities in size class </span><span class="sc">{</span>c<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>                             <span class="op">+</span> (<span class="ss">f" for </span><span class="sc">{</span>country<span class="sc">}</span><span class="ss">"</span> <span class="cf">if</span> country <span class="cf">else</span> <span class="st">""</span>))</span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>    <span class="co"># convert counts to % of each size class's total population</span></span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>    shares <span class="op">=</span> totals.div(totals.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>), axis<span class="op">=</span><span class="dv">0</span>) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>    m1 <span class="op">=</span> shares.loc[small_class, m_age_sex_columns].to_numpy(dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>    f1 <span class="op">=</span> shares.loc[small_class, f_age_sex_columns].to_numpy(dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>    m2 <span class="op">=</span> shares.loc[large_class, m_age_sex_columns].to_numpy(dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>    f2 <span class="op">=</span> shares.loc[large_class, f_age_sex_columns].to_numpy(dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> np.arange(<span class="bu">len</span>(age_groups))</span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>    fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">9</span>))</span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a>    <span class="co"># small cities - lighter, wide bars</span></span>
+<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a>    ax.barh(y, <span class="op">-</span>m1, color<span class="op">=</span><span class="st">'#A9C9E8'</span>, height<span class="op">=</span><span class="fl">0.8</span>, edgecolor<span class="op">=</span><span class="st">'white'</span>,</span>
+<span id="cb13-35"><a href="#cb13-35" aria-hidden="true" tabindex="-1"></a>            label<span class="op">=</span><span class="ss">f'Male, </span><span class="sc">{</span>small_class<span class="sc">}</span><span class="ss"> cities'</span>)</span>
+<span id="cb13-36"><a href="#cb13-36" aria-hidden="true" tabindex="-1"></a>    ax.barh(y, f1, color<span class="op">=</span><span class="st">'#F2B6C2'</span>, height<span class="op">=</span><span class="fl">0.8</span>, edgecolor<span class="op">=</span><span class="st">'white'</span>,</span>
+<span id="cb13-37"><a href="#cb13-37" aria-hidden="true" tabindex="-1"></a>            label<span class="op">=</span><span class="ss">f'Female, </span><span class="sc">{</span>small_class<span class="sc">}</span><span class="ss"> cities'</span>)</span>
+<span id="cb13-38"><a href="#cb13-38" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb13-39"><a href="#cb13-39" aria-hidden="true" tabindex="-1"></a>    <span class="co"># large cities - darker, narrow bars</span></span>
+<span id="cb13-40"><a href="#cb13-40" aria-hidden="true" tabindex="-1"></a>    ax.barh(y, <span class="op">-</span>m2, color<span class="op">=</span><span class="st">'#27699E'</span>, height<span class="op">=</span><span class="fl">0.4</span>, label<span class="op">=</span><span class="ss">f'Male, </span><span class="sc">{</span>large_class<span class="sc">}</span><span class="ss"> cities'</span>)</span>
+<span id="cb13-41"><a href="#cb13-41" aria-hidden="true" tabindex="-1"></a>    ax.barh(y, f2, color<span class="op">=</span><span class="st">'#C84D70'</span>, height<span class="op">=</span><span class="fl">0.4</span>, label<span class="op">=</span><span class="ss">f'Female, </span><span class="sc">{</span>large_class<span class="sc">}</span><span class="ss"> cities'</span>)</span>
+<span id="cb13-42"><a href="#cb13-42" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb13-43"><a href="#cb13-43" aria-hidden="true" tabindex="-1"></a>    ax.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb13-44"><a href="#cb13-44" aria-hidden="true" tabindex="-1"></a>    ax.set_yticks(y)</span>
+<span id="cb13-45"><a href="#cb13-45" aria-hidden="true" tabindex="-1"></a>    ax.set_yticklabels(age_groups)</span>
+<span id="cb13-46"><a href="#cb13-46" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(<span class="st">'Age group'</span>)</span>
+<span id="cb13-47"><a href="#cb13-47" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">'Share of total population (%)'</span>)</span>
+<span id="cb13-48"><a href="#cb13-48" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb13-49"><a href="#cb13-49" aria-hidden="true" tabindex="-1"></a>    max_share <span class="op">=</span> np.nanmax([m1, f1, m2, f2])</span>
+<span id="cb13-50"><a href="#cb13-50" aria-hidden="true" tabindex="-1"></a>    ax.set_xlim(<span class="op">-</span>max_share <span class="op">*</span> <span class="fl">1.1</span>, max_share <span class="op">*</span> <span class="fl">1.1</span>)</span>
+<span id="cb13-51"><a href="#cb13-51" aria-hidden="true" tabindex="-1"></a>    ax.xaxis.set_major_formatter(plt.FuncFormatter(<span class="kw">lambda</span> x, _: <span class="ss">f'</span><span class="sc">{</span><span class="bu">abs</span>(x)<span class="sc">:g}</span><span class="ss">%'</span>))</span>
+<span id="cb13-52"><a href="#cb13-52" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb13-53"><a href="#cb13-53" aria-hidden="true" tabindex="-1"></a>    place <span class="op">=</span> country <span class="cf">if</span> country <span class="cf">else</span> <span class="st">'All GUDD cities'</span></span>
+<span id="cb13-54"><a href="#cb13-54" aria-hidden="true" tabindex="-1"></a>    ax.set_title(<span class="ss">f'Population pyramid: </span><span class="sc">{</span>place<span class="sc">}</span><span class="ss">, </span><span class="sc">{</span>year<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span>small_class<span class="sc">}</span><span class="ss"> vs. </span><span class="sc">{</span>large_class<span class="sc">}</span><span class="ss"> cities)'</span>,</span>
+<span id="cb13-55"><a href="#cb13-55" aria-hidden="true" tabindex="-1"></a>                 fontsize<span class="op">=</span><span class="dv">16</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb13-56"><a href="#cb13-56" aria-hidden="true" tabindex="-1"></a>    ax.grid(axis<span class="op">=</span><span class="st">'x'</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb13-57"><a href="#cb13-57" aria-hidden="true" tabindex="-1"></a>    ax.set_axisbelow(<span class="va">True</span>)</span>
+<span id="cb13-58"><a href="#cb13-58" aria-hidden="true" tabindex="-1"></a>    ax.legend(loc<span class="op">=</span><span class="st">'lower center'</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="op">-</span><span class="fl">0.13</span>), ncol<span class="op">=</span><span class="dv">4</span>, frameon<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb13-59"><a href="#cb13-59" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb13-60"><a href="#cb13-60" aria-hidden="true" tabindex="-1"></a>    plt.tight_layout()</span>
+<span id="cb13-61"><a href="#cb13-61" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
+<span id="cb13-62"><a href="#cb13-62" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb13-63"><a href="#cb13-63" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb13-64"><a href="#cb13-64" aria-hidden="true" tabindex="-1"></a><span class="co"># all cities worldwide</span></span>
+<span id="cb13-65"><a href="#cb13-65" aria-hidden="true" tabindex="-1"></a>plot_size_class_pyramid(gudd_all_data, <span class="st">'&lt;50k'</span>, <span class="st">'&gt;5M'</span>, year<span class="op">=</span><span class="dv">2020</span>)</span>
+<span id="cb13-66"><a href="#cb13-66" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb13-67"><a href="#cb13-67" aria-hidden="true" tabindex="-1"></a><span class="co"># one country (pick size classes that exist there; see the counts above)</span></span>
+<span id="cb13-68"><a href="#cb13-68" aria-hidden="true" tabindex="-1"></a>plot_size_class_pyramid(gudd_all_data, <span class="st">'50k-300k'</span>, <span class="st">'&gt;5M'</span>, year<span class="op">=</span><span class="dv">2020</span>, country<span class="op">=</span><span class="st">'Nigeria'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><a href="gudd_demographic_changes_files/figure-html/cell-10-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="gudd_demographic_changes_files/figure-html/cell-10-output-1.png" class="img-fluid figure-img"></a></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><a href="gudd_demographic_changes_files/figure-html/cell-10-output-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="gudd_demographic_changes_files/figure-html/cell-10-output-2.png" class="img-fluid figure-img"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p><em>Do small cities have a heavier dependency burden than large ones? Is the difference driven by children, older adults, or both? Where is the gradient steepest, and what might explain it (for example, working-age adults migrating to large cities)? What would this mean for where a government invests in schools versus jobs?</em></p>
+</section>
+<section id="how-dependency-ratios-changed-by-city-size-20002020" class="level2">
+<h2 class="anchored" data-anchor-id="how-dependency-ratios-changed-by-city-size-20002020">How Dependency Ratios Changed by City Size, 2000–2020</h2>
+<p>The previous section compared levels. Here we ask whether the gap between small and large cities narrowed or widened over two decades. The CSV file gudd_change_2000_2020_static_boundaries.csv gives the change in each city’s dependency ratios between 2000 and 2020 (columns ending in _dr_Delta). We will load this CSV file into a pandas DataFrame and add each city’s size class, assigned earlier.</p>
+<div id="ccb651a9" class="cell" data-execution_count="30">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># define the path to the GUDD change CSV file (change this to where you saved it)</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>gudd_change_csv_path <span class="op">=</span> <span class="vs">r"gudd_change_2000_2020_static_boundaries</span><span class="dv">.</span><span class="vs">csv"</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co"># load the GUDD change CSV file into a pandas DataFrame</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>gudd_change_data <span class="op">=</span> pd.read_csv(os.path.join(data_dir, gudd_change_csv_path))</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="co"># add the size class assigned earlier</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>gudd_change_data <span class="op">=</span> gudd_change_data.merge(pop_2020[[<span class="st">'ID_UC_G0'</span>, <span class="st">'size_class'</span>]],</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>                                          on<span class="op">=</span><span class="st">'ID_UC_G0'</span>, how<span class="op">=</span><span class="st">'left'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="change-in-dependency-ratios-by-size-class" class="level3">
+<h3 class="anchored" data-anchor-id="change-in-dependency-ratios-by-size-class">Change in dependency ratios by size class</h3>
+<p>First, the median change for each size class worldwide.</p>
+<div id="e9b3088c" class="cell" data-execution_count="31">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>dependency_columns <span class="op">=</span> [<span class="st">'total_dr_Delta'</span>, <span class="st">'young_dr_Delta'</span>, <span class="st">'old_dr_Delta'</span>]</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>dr_change_by_size <span class="op">=</span> (gudd_change_data</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>                     .groupby(<span class="st">'size_class'</span>, observed<span class="op">=</span><span class="va">True</span>)[dependency_columns]</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>                     .median()</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>                     .<span class="bu">round</span>(<span class="dv">3</span>))</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(dr_change_by_size)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            total_dr_Delta  young_dr_Delta  old_dr_Delta
+size_class                                              
+&lt;50k                -0.096          -0.125         0.022
+50k-300k            -0.070          -0.114         0.042
+300k-1M             -0.052          -0.099         0.042
+1M-5M               -0.063          -0.093         0.035
+&gt;5M                 -0.067          -0.084         0.029</code></pre>
+</div>
+</div>
+<p>Then, the median change in the total dependency ratio for each size class within each continent, with the number of cities behind each value. A median based on only a handful of cities should be read with caution.</p>
+<div id="24b5fb4b" class="cell" data-execution_count="32">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># median change by continent and size class</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>total_dr_change <span class="op">=</span> (gudd_change_data</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>                   .pivot_table(index<span class="op">=</span><span class="st">'Continent'</span>, columns<span class="op">=</span><span class="st">'size_class'</span>,</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>                                values<span class="op">=</span><span class="st">'total_dr_Delta'</span>, aggfunc<span class="op">=</span><span class="st">'median'</span>, observed<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>                   .<span class="bu">round</span>(<span class="dv">3</span>))</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="co"># number of cities in each cell</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>city_counts <span class="op">=</span> (gudd_change_data</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>               .pivot_table(index<span class="op">=</span><span class="st">'Continent'</span>, columns<span class="op">=</span><span class="st">'size_class'</span>,</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>                            values<span class="op">=</span><span class="st">'ID_UC_G0'</span>, aggfunc<span class="op">=</span><span class="st">'count'</span>, observed<span class="op">=</span><span class="va">True</span>))</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(total_dr_change)</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(city_counts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>size_class                         &lt;50k  50k-300k  300k-1M  1M-5M    &gt;5M
+Continent                                                               
+Australia and New Zealand         0.043     0.049    0.065  0.048    NaN
+Central and Southern Asia        -0.151    -0.164   -0.145 -0.117 -0.102
+Eastern and South-Eastern Asia   -0.071    -0.049   -0.032 -0.017 -0.003
+Europe                            0.067     0.065    0.072  0.085  0.104
+Latin America and the Caribbean  -0.130    -0.120   -0.112 -0.108 -0.084
+Northern Africa and Western Asia -0.106    -0.095   -0.095 -0.102 -0.070
+Northern America                  0.025     0.024    0.021  0.023  0.030
+Oceania                          -0.113    -0.083      NaN    NaN    NaN
+Sub-Saharan Africa               -0.065    -0.063   -0.052 -0.059 -0.066
+size_class                          &lt;50k  50k-300k  300k-1M  1M-5M   &gt;5M
+Continent                                                               
+Australia and New Zealand           10.0      22.0      1.0    5.0   NaN
+Central and Southern Asia         1505.0     996.0    157.0   65.0  15.0
+Eastern and South-Eastern Asia     950.0    1679.0    307.0   86.0  27.0
+Europe                             249.0     740.0    126.0   35.0   4.0
+Latin America and the Caribbean    260.0     624.0    111.0   48.0   8.0
+Northern Africa and Western Asia   463.0     403.0     67.0   32.0   3.0
+Northern America                     9.0     295.0     46.0   24.0   5.0
+Oceania                              7.0       7.0      NaN    NaN   NaN
+Sub-Saharan Africa                1019.0     389.0     72.0   36.0   8.0</code></pre>
+</div>
+</div>
+<p>Optional check: the _dr_Delta columns should closely match the 2020 minus 2000 ratios calculated earlier. Comparing a few cities is a good way to confirm the two files line up.</p>
+<p><em>Did small and large cities move in the same direction? In which continents did the gap between them shrink or grow? Where are dependency ratios rising because of aging rather than children, and which city sizes are affected?</em></p>
+</section>
+<section id="mapping-dependency-ratios-by-city-size" class="level3">
+<h3 class="anchored" data-anchor-id="mapping-dependency-ratios-by-city-size">Mapping Dependency Ratios by City Size</h3>
+<p>Maps show where the size gradient is strongest. Here we map each city as a point, colored by its young dependency ratio and sized by its size class. To open a geoparquet file in Python, we can use the geopandas library (install it with pip install geopandas if needed). We also define the path to the gudd_static_boundaries_lookup.geoparquet file, which contains the static boundaries for GUDD cities.</p>
+<div id="2aed5895" class="cell" data-execution_count="35">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.colors <span class="im">import</span> TwoSlopeNorm</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="co"># define the path to the static boundaries file (change this to where you saved it)</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>boundaries_path <span class="op">=</span> <span class="vs">r"gudd_static_boundaries_lookup</span><span class="dv">.</span><span class="vs">geoparquet"</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="co"># open the geoparquet file using geopandas</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>gudd_boundaries <span class="op">=</span> gpd.read_parquet(os.path.join(data_dir, boundaries_path))</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="co"># view the column names and first rows of the static boundaries</span></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(gudd_boundaries.columns)</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(gudd_boundaries.head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Index(['ID_UC_G0', 'geometry', 'boundary_year'], dtype='str')
    ID_UC_G0                                           geometry  boundary_year
@@ -923,155 +1012,76 @@ Eastern and South-Eastern Asia          -0.014          -0.013  </code></pre>
 4         8  POLYGON ((-89.84828 13.9475, -89.83812 13.9475...           2020</code></pre>
 </div>
 </div>
-<p>With the <code>ID_UC_G0</code> column, we can link the static boundaries to the demographic data in the GUDD dataset. This will allow us to analyze changes in population counts for each age-sex cohort over time, providing insights into demographic trends and potential implications for urban planning and policy-making.</p>
-</section>
-<section id="visualizing-changes-in-dependency-ratios-and-sex-ratios" class="level3">
-<h3 class="anchored" data-anchor-id="visualizing-changes-in-dependency-ratios-and-sex-ratios">Visualizing changes in dependency ratios and sex ratios</h3>
-<p>We can use the tabular data of demographic changes to visualize changes in dependency ratios and sex ratios over the two decades. This will help us understand how the population structure has evolved and what implications it may have for urban planning and policy-making.</p>
-<p>First, we append both tables to the geopandas dataframe of static boundaries, allowing us to visualize the changes in dependency ratios and sex ratios on a map. We can use the <code>plot</code> method from <code>matplotlib</code> and <code>geopandas</code> to create maps that show the changes in dependency ratios and sex ratios for each continent.</p>
-<div id="af88b5f9" class="cell" data-execution_count="30">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">## join the static boundaries with the dependency ratio changes by city using the ID_UC_G0 column as the key</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>gudd_boundaries_with_changes <span class="op">=</span> gudd_boundaries.merge(</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    gudd_change_data, on<span class="op">=</span><span class="st">'ID_UC_G0'</span>, how<span class="op">=</span><span class="st">'left'</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>gudd_boundaries_with_changes.columns</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="30">
-<pre><code>Index(['ID_UC_G0', 'geometry', 'boundary_year', 'index', 'young_pop_Delta',
-       'working_pop_Delta', 'old_pop_Delta', 'total_pop_Delta',
-       'total_dr_Delta', 'young_dr_Delta', 'old_dr_Delta', 'women_cba_Delta',
-       'women_cr_Delta', 'young_sr_Delta', 'working_sr_Delta', 'old_sr_Delta',
-       'total_sr_Delta', 'general_fr_Delta', 'year', 'sum_births',
-       'sum_deaths', 'natural_change', 'total_migration', 'total_pop_2020',
-       'perc_from_migration', 'Name', 'Country', 'Continent', 'Development',
-       'YearOfBirth', 'YearOfDeath', 'latitude', 'longitude'],
-      dtype='str')</code></pre>
-</div>
-</div>
-<p>Now that we have joined the static boundaries with the demographic changes, we can create visualizations to show how dependency ratios and sex ratios have changed over time. This will help us understand the demographic trends in each continent and inform urban planning and policy-making decisions.</p>
-<p>Since this is a global dataset, it would be difficut to visualize the polygons of each city, so we first use the cities centroids to visualizr the changes in demographic characteristics. We can calculate the centroids of the static boundaries using the <code>centroid</code> attribute of the GeoDataFrame, and then create a new GeoDataFrame containing the centroids and the demographic changes.</p>
-<div id="84263422" class="cell" data-execution_count="48">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate city centroids</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>gudd_centroids <span class="op">=</span> gudd_boundaries_with_changes.copy()</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>gudd_centroids[<span class="st">'geometry'</span>] <span class="op">=</span> gudd_centroids.geometry.centroid</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div id="890cd603" class="cell" data-execution_count="84">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># plot the static boundaries with the dependency ratio changes </span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.colors <span class="im">import</span> TwoSlopeNorm</span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Variables to plot</span></span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>variables <span class="op">=</span> [</span>
-<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">'total_dr_Delta'</span>,</span>
-<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">'young_dr_Delta'</span>, </span>
-<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">'old_dr_Delta'</span></span>
-<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>]</span>
-<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Map titles</span></span>
-<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>titles <span class="op">=</span> [</span>
-<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Total Dependency Ratio Change (2000–2020)'</span>,</span>
-<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Young Dependency Ratio Change (2000–2020)'</span>,</span>
-<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Old Dependency Ratio Change (2000–2020)'</span>, </span>
-<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a>]</span>
-<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Create 2x2 subplot layout</span></span>
-<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">3</span>,<span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">24</span>, <span class="dv">10</span>))</span>
-<span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-24"><a href="#cb19-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot each variable</span></span>
-<span id="cb19-25"><a href="#cb19-25" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> variable, title, ax <span class="kw">in</span> <span class="bu">zip</span>(variables, titles, axes.flatten()):</span>
-<span id="cb19-26"><a href="#cb19-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-27"><a href="#cb19-27" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Calculate symmetric color scale</span></span>
-<span id="cb19-28"><a href="#cb19-28" aria-hidden="true" tabindex="-1"></a>    max_abs <span class="op">=</span> gudd_centroids[variable].<span class="bu">abs</span>().<span class="bu">max</span>()</span>
-<span id="cb19-29"><a href="#cb19-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-30"><a href="#cb19-30" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Plot centroids</span></span>
-<span id="cb19-31"><a href="#cb19-31" aria-hidden="true" tabindex="-1"></a>    gudd_centroids.plot(</span>
-<span id="cb19-32"><a href="#cb19-32" aria-hidden="true" tabindex="-1"></a>        column<span class="op">=</span>variable,</span>
-<span id="cb19-33"><a href="#cb19-33" aria-hidden="true" tabindex="-1"></a>        cmap<span class="op">=</span><span class="st">'coolwarm'</span>,</span>
-<span id="cb19-34"><a href="#cb19-34" aria-hidden="true" tabindex="-1"></a>        norm<span class="op">=</span>TwoSlopeNorm(vmin<span class="op">=-</span>max_abs, vcenter<span class="op">=</span><span class="dv">0</span>, vmax<span class="op">=</span>max_abs),</span>
-<span id="cb19-35"><a href="#cb19-35" aria-hidden="true" tabindex="-1"></a>        markersize<span class="op">=</span><span class="dv">3</span>,</span>
-<span id="cb19-36"><a href="#cb19-36" aria-hidden="true" tabindex="-1"></a>        legend<span class="op">=</span><span class="va">True</span>,</span>
-<span id="cb19-37"><a href="#cb19-37" aria-hidden="true" tabindex="-1"></a>        ax<span class="op">=</span>ax,</span>
-<span id="cb19-38"><a href="#cb19-38" aria-hidden="true" tabindex="-1"></a>        alpha<span class="op">=</span><span class="fl">0.8</span></span>
-<span id="cb19-39"><a href="#cb19-39" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb19-40"><a href="#cb19-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-41"><a href="#cb19-41" aria-hidden="true" tabindex="-1"></a>    ax.set_title(title, fontsize<span class="op">=</span><span class="dv">14</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
-<span id="cb19-42"><a href="#cb19-42" aria-hidden="true" tabindex="-1"></a>    ax.set_axis_off()</span>
-<span id="cb19-43"><a href="#cb19-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-44"><a href="#cb19-44" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb19-45"><a href="#cb19-45" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>With the <code>ID_UC_G0</code> column, we can link the static boundaries to the demographic data in the GUDD dataset. Since this is a global dataset, city polygons would be too small to see, so we plot each city’s centroid instead. We calculate centroids in an equal-area projection, because centroids calculated in latitude-longitude coordinates are slightly off.</p>
+<div id="08a99491" class="cell" data-execution_count="36">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2020 young dependency ratio calculated earlier</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>young_2020 <span class="op">=</span> gudd_all_data.loc[gudd_all_data[<span class="st">'year'</span>] <span class="op">==</span> <span class="dv">2020</span>, [<span class="st">'ID_UC_G0'</span>, <span class="st">'young_dr'</span>]]</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="co"># join boundaries with 2020 levels, size classes and 2000-2020 changes</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>gudd_map <span class="op">=</span> (gudd_boundaries</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>            .merge(young_2020, on<span class="op">=</span><span class="st">'ID_UC_G0'</span>, how<span class="op">=</span><span class="st">'left'</span>)</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>            .merge(gudd_change_data[[<span class="st">'ID_UC_G0'</span>, <span class="st">'size_class'</span>, <span class="st">'young_dr_Delta'</span>]],</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>                   on<span class="op">=</span><span class="st">'ID_UC_G0'</span>, how<span class="op">=</span><span class="st">'left'</span>))</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="co"># city centroids, calculated in an equal-area projection for accuracy</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>gudd_centroids <span class="op">=</span> gudd_map.copy()</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>gudd_centroids[<span class="st">'geometry'</span>] <span class="op">=</span> (gudd_map.geometry.to_crs(<span class="st">'ESRI:54009'</span>)</span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>                              .centroid.to_crs(gudd_map.crs))</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a><span class="co"># marker size grows with city size class</span></span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>size_markers <span class="op">=</span> {<span class="st">'&lt;50k'</span>: <span class="dv">2</span>, <span class="st">'50k-300k'</span>: <span class="dv">4</span>, <span class="st">'300k-1M'</span>: <span class="dv">10</span>, <span class="st">'1M-5M'</span>: <span class="dv">25</span>, <span class="st">'&gt;5M'</span>: <span class="dv">50</span>}</span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>gudd_centroids[<span class="st">'marker_size'</span>] <span class="op">=</span> gudd_centroids[<span class="st">'size_class'</span>].<span class="bu">map</span>(size_markers).astype(<span class="bu">float</span>)</span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a><span class="co"># drop cities without a size class or ratio (e.g. missing from the CSVs)</span></span>
+<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a>gudd_centroids <span class="op">=</span> gudd_centroids.dropna(subset<span class="op">=</span>[<span class="st">'size_class'</span>, <span class="st">'young_dr'</span>])</span>
+<span id="cb21-21"><a href="#cb21-21" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb21-22"><a href="#cb21-22" aria-hidden="true" tabindex="-1"></a><span class="co"># draw large cities first so small ones stay visible on top</span></span>
+<span id="cb21-23"><a href="#cb21-23" aria-hidden="true" tabindex="-1"></a>gudd_centroids <span class="op">=</span> gudd_centroids.sort_values(<span class="st">'marker_size'</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb21-24"><a href="#cb21-24" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb21-25"><a href="#cb21-25" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">16</span>, <span class="dv">16</span>))</span>
+<span id="cb21-26"><a href="#cb21-26" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb21-27"><a href="#cb21-27" aria-hidden="true" tabindex="-1"></a><span class="co"># map 1: young dependency ratio in 2020</span></span>
+<span id="cb21-28"><a href="#cb21-28" aria-hidden="true" tabindex="-1"></a>gudd_centroids.plot(column<span class="op">=</span><span class="st">'young_dr'</span>, cmap<span class="op">=</span><span class="st">'viridis'</span>, markersize<span class="op">=</span><span class="st">'marker_size'</span>,</span>
+<span id="cb21-29"><a href="#cb21-29" aria-hidden="true" tabindex="-1"></a>                    legend<span class="op">=</span><span class="va">True</span>, legend_kwds<span class="op">=</span>{<span class="st">'shrink'</span>: <span class="fl">0.6</span>, <span class="st">'label'</span>: <span class="st">'Young dependency ratio'</span>},</span>
+<span id="cb21-30"><a href="#cb21-30" aria-hidden="true" tabindex="-1"></a>                    ax<span class="op">=</span>axes[<span class="dv">0</span>], alpha<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb21-31"><a href="#cb21-31" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_title(<span class="st">'Young Dependency Ratio, 2020 (marker size = city size class)'</span>,</span>
+<span id="cb21-32"><a href="#cb21-32" aria-hidden="true" tabindex="-1"></a>                  fontsize<span class="op">=</span><span class="dv">14</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb21-33"><a href="#cb21-33" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb21-34"><a href="#cb21-34" aria-hidden="true" tabindex="-1"></a><span class="co"># map 2: change in young dependency ratio, 2000-2020</span></span>
+<span id="cb21-35"><a href="#cb21-35" aria-hidden="true" tabindex="-1"></a><span class="co"># use the 98th percentile so a few extreme cities don't wash out the colors</span></span>
+<span id="cb21-36"><a href="#cb21-36" aria-hidden="true" tabindex="-1"></a>max_abs <span class="op">=</span> gudd_centroids[<span class="st">'young_dr_Delta'</span>].<span class="bu">abs</span>().quantile(<span class="fl">0.98</span>)</span>
+<span id="cb21-37"><a href="#cb21-37" aria-hidden="true" tabindex="-1"></a>gudd_centroids.plot(column<span class="op">=</span><span class="st">'young_dr_Delta'</span>, cmap<span class="op">=</span><span class="st">'coolwarm'</span>,</span>
+<span id="cb21-38"><a href="#cb21-38" aria-hidden="true" tabindex="-1"></a>                    norm<span class="op">=</span>TwoSlopeNorm(vmin<span class="op">=-</span>max_abs, vcenter<span class="op">=</span><span class="dv">0</span>, vmax<span class="op">=</span>max_abs),</span>
+<span id="cb21-39"><a href="#cb21-39" aria-hidden="true" tabindex="-1"></a>                    markersize<span class="op">=</span><span class="st">'marker_size'</span>, legend<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb21-40"><a href="#cb21-40" aria-hidden="true" tabindex="-1"></a>                    legend_kwds<span class="op">=</span>{<span class="st">'shrink'</span>: <span class="fl">0.6</span>, <span class="st">'label'</span>: <span class="st">'Change in young dependency ratio'</span>},</span>
+<span id="cb21-41"><a href="#cb21-41" aria-hidden="true" tabindex="-1"></a>                    ax<span class="op">=</span>axes[<span class="dv">1</span>], alpha<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb21-42"><a href="#cb21-42" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">'Change in Young Dependency Ratio, 2000</span><span class="ch">\u2013</span><span class="st">2020'</span>, fontsize<span class="op">=</span><span class="dv">14</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb21-43"><a href="#cb21-43" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb21-44"><a href="#cb21-44" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax <span class="kw">in</span> axes:</span>
+<span id="cb21-45"><a href="#cb21-45" aria-hidden="true" tabindex="-1"></a>    ax.set_axis_off()</span>
+<span id="cb21-46"><a href="#cb21-46" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb21-47"><a href="#cb21-47" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb21-48"><a href="#cb21-48" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="gudd_demographic_changes_files/figure-html/cell-14-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="gudd_demographic_changes_files/figure-html/cell-14-output-1.png" class="img-fluid figure-img"></a></p>
+<p><a href="gudd_demographic_changes_files/figure-html/cell-15-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="gudd_demographic_changes_files/figure-html/cell-15-output-1.png" class="img-fluid figure-img"></a></p>
 </figure>
 </div>
 </div>
 </div>
-<div id="68197bc8" class="cell" data-execution_count="87">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># plot the static boundaries with the sex ratio changes</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a> </span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Variables to plot</span></span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>variables <span class="op">=</span> [</span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">'total_sr_Delta'</span>,</span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">'young_sr_Delta'</span>,</span>
-<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">'working_sr_Delta'</span>,</span>
-<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">'old_sr_Delta'</span></span>
-<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>]</span>
-<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Map titles</span></span>
-<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>titles <span class="op">=</span> [</span>
-<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Total Sex Ratio Change (2000–2020)'</span>,</span>
-<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Young Sex Ratio Change (2000–2020)'</span>,</span>
-<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Working Sex Ratio Change (2000–2020)'</span>,</span>
-<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Old Sex Ratio Change (2000–2020)'</span></span>
-<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a>]</span>
-<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Create 2x2 subplot layout</span></span>
-<span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">24</span>, <span class="dv">14</span>))</span>
-<span id="cb20-22"><a href="#cb20-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-23"><a href="#cb20-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot each variable</span></span>
-<span id="cb20-24"><a href="#cb20-24" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> variable, title, ax <span class="kw">in</span> <span class="bu">zip</span>(variables, titles, axes.flatten()):</span>
-<span id="cb20-25"><a href="#cb20-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-26"><a href="#cb20-26" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Calculate symmetric color scale</span></span>
-<span id="cb20-27"><a href="#cb20-27" aria-hidden="true" tabindex="-1"></a>    max_abs <span class="op">=</span> gudd_centroids[variable].<span class="bu">abs</span>().<span class="bu">max</span>()</span>
-<span id="cb20-28"><a href="#cb20-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-29"><a href="#cb20-29" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Plot centroids</span></span>
-<span id="cb20-30"><a href="#cb20-30" aria-hidden="true" tabindex="-1"></a>    gudd_centroids.plot(</span>
-<span id="cb20-31"><a href="#cb20-31" aria-hidden="true" tabindex="-1"></a>        column<span class="op">=</span>variable,</span>
-<span id="cb20-32"><a href="#cb20-32" aria-hidden="true" tabindex="-1"></a>        cmap<span class="op">=</span><span class="st">'coolwarm'</span>,</span>
-<span id="cb20-33"><a href="#cb20-33" aria-hidden="true" tabindex="-1"></a>        norm<span class="op">=</span>TwoSlopeNorm(vmin<span class="op">=-</span>max_abs, vcenter<span class="op">=</span><span class="dv">0</span>, vmax<span class="op">=</span>max_abs),</span>
-<span id="cb20-34"><a href="#cb20-34" aria-hidden="true" tabindex="-1"></a>        markersize<span class="op">=</span><span class="dv">3</span>,</span>
-<span id="cb20-35"><a href="#cb20-35" aria-hidden="true" tabindex="-1"></a>        legend<span class="op">=</span><span class="va">True</span>,</span>
-<span id="cb20-36"><a href="#cb20-36" aria-hidden="true" tabindex="-1"></a>        ax<span class="op">=</span>ax,</span>
-<span id="cb20-37"><a href="#cb20-37" aria-hidden="true" tabindex="-1"></a>        alpha<span class="op">=</span><span class="fl">0.8</span></span>
-<span id="cb20-38"><a href="#cb20-38" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb20-39"><a href="#cb20-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-40"><a href="#cb20-40" aria-hidden="true" tabindex="-1"></a>    ax.set_title(title, fontsize<span class="op">=</span><span class="dv">14</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
-<span id="cb20-41"><a href="#cb20-41" aria-hidden="true" tabindex="-1"></a>    ax.set_axis_off()</span>
-<span id="cb20-42"><a href="#cb20-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-43"><a href="#cb20-43" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb20-44"><a href="#cb20-44" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><a href="gudd_demographic_changes_files/figure-html/cell-15-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="gudd_demographic_changes_files/figure-html/cell-15-output-1.png" class="img-fluid figure-img"></a></p>
-</figure>
-</div>
-</div>
-</div>
-<p>What do the visualizations of changes in dependency ratios and sex ratios tell us about the demographic trends in cities around the world, and how might these trends impact urban planning and policy-making in the future?</p>
+<p>To map old or total dependency ratios instead, swap young_dr and young_dr_Delta for the old_ or total_ versions.</p>
+<p><em>Where do small, high-dependency cities sit near large, low-dependency ones? Which regions have many small cities whose young dependency ratio is still high, or falling slowly? What kinds of investment would those cities need?</em></p>
 </section>
 </section>
-<section id="conclusion-and-discussion" class="level2">
-<h2 class="anchored" data-anchor-id="conclusion-and-discussion">Conclusion and Discussion</h2>
-<p>Using the GUDD dataset, we have analyzed demographic changes in urban areas worldwide between 2000 and 2020. By examining changes in dependency ratios, sex ratios, and age-sex pyramids, we have gained insights into the evolving population structure and its implications for urban planning and policy-making at a global scale.</p>
-<p>This dataset provides a valuable resource for researchers, policymakers, and urban planners to understand demographic trends and make informed decisions that address the needs of the population.</p>
+</section>
+<section id="conclusion-and-discussion" class="level1">
+<h1>Conclusion and Discussion</h1>
+<p>Using the GUDD dataset, we compared dependency ratios across five city-size classes in 2000 and 2020. Consistent with Zimmer et al.&nbsp;(2026), smaller cities, especially in Africa, have more children per working-age adult than larger cities, while cities in Europe and North America differ little by size. These differences matter for planning: smaller cities with high young dependency ratios need more schools, childcare and health services, yet often receive less investment than large cities.</p>
+<p>This dataset provides a valuable resource for researchers, policymakers, and urban planners to understand demographic trends in cities of every size and make informed decisions that address the needs of the population.</p>
 <p>For more information on the GUDD dataset, please refer to the original publication by Zimmer et al.&nbsp;(2026) and the Harvard Dataverse repository where the dataset is hosted.</p>
 <p>This tutorial was produced by CIESIN at Columbia University, 2026.</p>
-<p>All materials used and produced by CIESIN are licensed under a Creative Commons Attribution 4.0 International License (CC BY 4.0).</p>
+<p>All materials used and produced by CIESIN in this tutorial are licensed under a Creative Commons Attribution 4.0 International License (CC BY 4.0).</p>
 
 
 </section>
